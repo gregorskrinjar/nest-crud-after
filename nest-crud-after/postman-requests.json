@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "nest-crud-after",
+    "description": "Example requests for the NestJS CRUD API after applying design patterns.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get customers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers"
+          }
+        },
+        {
+          "name": "Get customer by id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers/1"
+          }
+        },
+        {
+          "name": "Get customer details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers/1/details"
+          }
+        },
+        {
+          "name": "Create customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Janez\",\n  \"lastName\": \"Novak\",\n  \"email\": \"janez.novak@example.com\",\n  \"createdAt\": \"2026-04-20T10:00:00.000Z\"\n}"
+            },
+            "url": "{{baseUrl}}/customers"
+          }
+        },
+        {
+          "name": "Update customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"Novak Updated\",\n  \"email\": \"janez.updated@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/customers/1"
+          }
+        },
+        {
+          "name": "Delete customer",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/customers/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vehicles",
+      "item": [
+        {
+          "name": "Get vehicles",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/vehicles"
+          }
+        },
+        {
+          "name": "Get vehicle by id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/vehicles/1"
+          }
+        },
+        {
+          "name": "Create vehicle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"brand\": \"Volkswagen\",\n  \"model\": \"Golf 101\",\n  \"vin\": \"VIN00000000000101\",\n  \"registrationNumber\": \"MB-101\",\n  \"vehicleType\": \"Hatchback\",\n  \"year\": 2021,\n  \"createdAt\": \"2026-04-20T10:15:00.000Z\"\n}"
+            },
+            "url": "{{baseUrl}}/vehicles"
+          }
+        },
+        {
+          "name": "Update vehicle",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"Passat 101\",\n  \"vehicleType\": \"Sedan\",\n  \"year\": 2022\n}"
+            },
+            "url": "{{baseUrl}}/vehicles/1"
+          }
+        },
+        {
+          "name": "Delete vehicle",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/vehicles/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notes",
+      "item": [
+        {
+          "name": "Get notes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notes"
+          }
+        },
+        {
+          "name": "Get note by id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notes/1"
+          }
+        },
+        {
+          "name": "Create note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"vehicleId\": 1,\n  \"content\": \"Customer reported unusual engine noise.\",\n  \"createdAt\": \"2026-04-20T11:00:00.000Z\",\n  \"updatedAt\": \"2026-04-20T11:00:00.000Z\"\n}"
+            },
+            "url": "{{baseUrl}}/notes"
+          }
+        },
+        {
+          "name": "Update note",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Updated note text.\",\n  \"updatedAt\": \"2026-04-22T09:30:00.000Z\"\n}"
+            },
+            "url": "{{baseUrl}}/notes/1"
+          }
+        },
+        {
+          "name": "Delete note",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/notes/1"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
