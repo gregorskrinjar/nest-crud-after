@@ -16,6 +16,27 @@
           }
         },
         {
+          "name": "Search customers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers/search?query=Ime1"
+          }
+        },
+        {
+          "name": "Sort customers by date",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers/sort/by-date"
+          }
+        },
+        {
+          "name": "Filter customers by month",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers/filter/by-month?month=4&year=2026"
+          }
+        },
+        {
           "name": "Get customer by id",
           "request": {
             "method": "GET",
@@ -27,6 +48,20 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/customers/1/details"
+          }
+        },
+        {
+          "name": "Get customer notes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers/1/notes"
+          }
+        },
+        {
+          "name": "Get customers with details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers-with-details"
           }
         },
         {
@@ -80,6 +115,13 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/vehicles"
+          }
+        },
+        {
+          "name": "Search vehicles",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/vehicles/search?query=Golf"
           }
         },
         {

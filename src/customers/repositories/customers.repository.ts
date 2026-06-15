@@ -36,6 +36,38 @@ export class CustomersRepository {
     return customer;
   }
 
+  search(query: string): Customer[] {
+    const normalizedQuery = query.toLowerCase();
+
+    return this.customers.filter((customer) =>
+      [
+        String(customer.id),
+        customer.firstName,
+        customer.lastName,
+        customer.email,
+      ].some((value) => value.toLowerCase().includes(normalizedQuery)),
+    );
+  }
+
+  sortByDate(): Customer[] {
+    return [...this.customers].sort(
+      (first, second) =>
+        new Date(second.createdAt).getTime() -
+        new Date(first.createdAt).getTime(),
+    );
+  }
+
+  filterByMonth(month: number, year: number): Customer[] {
+    return this.customers.filter((customer) => {
+      const createdAt = new Date(customer.createdAt);
+
+      return (
+        createdAt.getUTCMonth() + 1 === month &&
+        createdAt.getUTCFullYear() === year
+      );
+    });
+  }
+
   create(data: CreateCustomerDto): Customer {
     const customer = this.customerFactory.create(this.nextId, data);
 

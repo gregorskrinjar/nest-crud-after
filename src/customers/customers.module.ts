@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { NotesModule } from '../notes/notes.module';
 import { VehiclesModule } from '../vehicles/vehicles.module';
+import { CustomersDetailsController } from './customers-details.controller';
 import { CustomersController } from './customers.controller';
 import { CustomersFacade } from './customers.facade';
 import { CustomersService } from './customers.service';
@@ -10,7 +11,7 @@ import { CustomersRepository } from './repositories/customers.repository';
 
 @Module({
   imports: [VehiclesModule, NotesModule],
-  controllers: [CustomersController],
+  controllers: [CustomersController, CustomersDetailsController],
   providers: [
     CustomersService,
     CustomersFacade,

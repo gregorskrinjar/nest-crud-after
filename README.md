@@ -79,12 +79,25 @@ http://localhost:3000
 
 ```text
 GET    /customers
+GET    /customers/search?query=
+GET    /customers/sort/by-date
+GET    /customers/filter/by-month?month=&year=
 GET    /customers/:id
 GET    /customers/:id/details
+GET    /customers/:id/notes
 POST   /customers
 PUT    /customers/:id
 DELETE /customers/:id
 ```
+
+Additional customer endpoints:
+
+- `GET /customers/search?query=novak` searches by id, first name, last name, or email.
+- `GET /customers/sort/by-date` returns customers sorted by `createdAt`, newest first.
+- `GET /customers/filter/by-month?month=4&year=2026` returns customers created in the selected month and year.
+- `GET /customers/:id/details` returns one customer with related vehicles and notes.
+- `GET /customers/:id/notes` returns notes for one customer.
+- `GET /customers-with-details` returns all customers with related vehicles and notes.
 
 Example JSON for `POST /customers`:
 
@@ -110,11 +123,16 @@ Example JSON for `PUT /customers/:id`:
 
 ```text
 GET    /vehicles
+GET    /vehicles/search?query=
 GET    /vehicles/:id
 POST   /vehicles
 PUT    /vehicles/:id
 DELETE /vehicles/:id
 ```
+
+Additional vehicle endpoint:
+
+- `GET /vehicles/search?query=golf` searches by id, customer id, brand, model, VIN, registration number, type, or year.
 
 Example JSON for `POST /vehicles`:
 
@@ -174,4 +192,4 @@ Example JSON for `PUT /notes/:id`:
 
 ## Postman
 
-Use `postman-requests.json` as an example Postman collection with requests for all endpoints, including `GET /customers/:id/details`.
+Use `postman-requests.json` as an example Postman collection with requests for all CRUD and extended functional endpoints.

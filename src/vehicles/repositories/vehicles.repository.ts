@@ -73,6 +73,23 @@ export class VehiclesRepository {
     return this.vehicles.filter((item) => item.customerId === customerId);
   }
 
+  search(query: string): Vehicle[] {
+    const normalizedQuery = query.toLowerCase();
+
+    return this.vehicles.filter((vehicle) =>
+      [
+        String(vehicle.id),
+        String(vehicle.customerId),
+        vehicle.brand,
+        vehicle.model,
+        vehicle.vin,
+        vehicle.registrationNumber,
+        vehicle.vehicleType,
+        String(vehicle.year),
+      ].some((value) => value.toLowerCase().includes(normalizedQuery)),
+    );
+  }
+
   create(data: CreateVehicleDto): Vehicle {
     const vehicle = this.vehicleFactory.create(this.nextId, data);
 

@@ -7,8 +7,10 @@ import {
   ParseIntPipe,
   Post,
   Put,
+  Query,
 } from '@nestjs/common';
 import { CreateVehicleDto } from './dto/create-vehicle.dto';
+import { SearchVehiclesDto } from './dto/search-vehicles.dto';
 import { UpdateVehicleDto } from './dto/update-vehicle.dto';
 import { VehiclesService } from './vehicles.service';
 
@@ -19,6 +21,11 @@ export class VehiclesController {
   @Get()
   findAll() {
     return this.vehiclesService.findAll();
+  }
+
+  @Get('search')
+  search(@Query() query: SearchVehiclesDto) {
+    return this.vehiclesService.search(query);
   }
 
   @Get(':id')

@@ -27,4 +27,16 @@ export class CustomersFacade {
       notes: this.notesService.findByCustomerId(id),
     };
   }
+
+  findAllCustomerDetails(): CustomerDetailsResponse[] {
+    return this.customersService
+      .findAll()
+      .map((customer) => this.findCustomerDetails(customer.id));
+  }
+
+  findCustomerNotes(id: number): NoteResponse[] {
+    this.customersService.findOne(id);
+
+    return this.notesService.findByCustomerId(id);
+  }
 }

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { CreateVehicleDto } from './dto/create-vehicle.dto';
+import { SearchVehiclesDto } from './dto/search-vehicles.dto';
 import { UpdateVehicleDto } from './dto/update-vehicle.dto';
 import { VehicleMapper, VehicleResponse } from './mappers/vehicle.mapper';
 import { VehiclesRepository } from './repositories/vehicles.repository';
@@ -24,6 +25,12 @@ export class VehiclesService {
   findByCustomerId(customerId: number): VehicleResponse[] {
     return this.vehicleMapper.toResponseList(
       this.vehiclesRepository.findByCustomerId(customerId),
+    );
+  }
+
+  search(data: SearchVehiclesDto): VehicleResponse[] {
+    return this.vehicleMapper.toResponseList(
+      this.vehiclesRepository.search(data.query),
     );
   }
 
